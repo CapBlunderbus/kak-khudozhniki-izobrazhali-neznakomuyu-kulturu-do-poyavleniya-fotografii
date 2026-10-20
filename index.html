@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как художники изображали незнакомую культуру до появления фотографии</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f7f4ee;
+    color: #26221c;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+
+  h1 {
+    font-size: clamp(24px, 4.5vw, 36px);
+    line-height: 1.25;
+    font-weight: 600;
+    text-align: center;
+    margin: 0 0 40px;
+  }
+  h2 {
+    font-size: clamp(19px, 3vw, 24px);
+    font-weight: 600;
+    margin: 48px 0 12px;
+  }
+  p { font-size: 16px; margin: 0 0 16px; }
+
+  figure { margin: 32px 0 0; text-align: center; }
+  .frame {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+  }
+  .frame img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,.18);
+  }
+  figcaption {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #6d675c;
+    font-style: italic;
+  }
+
+  /* Зона наведения на туфли (x: 41.3%, y: 89.4%) */
+  .hotspot {
+    position: absolute;
+    left: 41.3%; top: 89.4%;
+    width: 18%; height: 6.5%;
+    transform: translate(-50%, -50%);
+    background: none; border: 0; padding: 0;
+    cursor: pointer;
+    z-index: 3;
+  }
+  .hotspot:focus-visible { outline: 2px solid #b08d3e; outline-offset: 4px; border-radius: 6px; }
+
+  .marker {
+    position: absolute;
+    left: 41.3%; top: 89.4%;
+    width: 13px; height: 13px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #b08d3e;
+    animation: pulse 2s infinite;
+    pointer-events: none;
+    z-index: 2;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(176,141,62,.55); }
+    70%  { box-shadow: 0 0 0 16px rgba(176,141,62,0); }
+    100% { box-shadow: 0 0 0 0 rgba(176,141,62,0); }
+  }
+
+  .tooltip {
+    position: absolute;
+    left: 41.3%; bottom: 12%;
+    transform: translate(-50%, 10px);
+    width: min(300px, 80%);
+    background: #fffdf8;
+    border: 1px solid #cfae62;
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: left;
+    opacity: 0; visibility: hidden;
+    transition: opacity .25s ease, transform .25s ease, visibility .25s;
+    pointer-events: none;
+    z-index: 4;
+    box-shadow: 0 12px 28px rgba(0,0,0,.22);
+  }
+  .tooltip::after {
+    content: "";
+    position: absolute;
+    left: 50%; bottom: -7px;
+    transform: translateX(-50%) rotate(45deg);
+    width: 12px; height: 12px;
+    background: #fffdf8;
+    border-right: 1px solid #cfae62;
+    border-bottom: 1px solid #cfae62;
+  }
+  .tooltip h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: #8a6a24;
+  }
+  .tooltip p { font-size: 13px; line-height: 1.5; color: #4a453c; margin: 0; }
+
+  .hotspot:hover + .tooltip,
+  .hotspot:focus-visible + .tooltip,
+  .frame.is-open .tooltip { opacity: 1; visibility: visible; transform: translate(-50%, 0); pointer-events: auto; }
+  .hotspot:hover ~ .marker,
+  .hotspot:focus-visible ~ .marker,
+  .frame.is-open .marker { display: none; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Как художники изображали незнакомую культуру до появления фотографии</h1>
+
+    <h2>Япония: период Эдо (Бакумацу)</h2>
+    <p>Бакумацу (1853–1868) — заключительный период Эдо, когда Япония после двух веков изоляции открыла порты для иностранных кораблей. В портах появились «поселения иностранцев», и японцы впервые увидели западных людей вживую.</p>
+    <p>Художники укиэ-э изображали незнакомцев с натуры, по слухам и по описаниям — часто смешивая наблюдения с вымыслом. Иностранец на их листах был таким же «экзотическим», как сама Япония для европейцев.</p>
+
+    <figure>
+      <div class="frame" id="frame1">
+        <img src="edo-american-1861.png" alt="«Пирующий американец», Утагава Ёситори, 1861">
+        <button class="hotspot" aria-label="Туфли — подробнее"></button>
+        <div class="tooltip" role="tooltip">
+          <h3>Туфли</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
+        </div>
+        <span class="marker"></span>
+      </div>
+      <figcaption>«Пирующий американец» (1861), Утагава Ёситори. Предоставлено Музеем искусств Метрополитен, Нью-Йорк</figcaption>
+    </figure>
+  </div>
+
+<script>
+  const frame = document.getElementById('frame1');
+  frame.querySelector('.hotspot').addEventListener('click', e => {
+    e.stopPropagation();
+    frame.classList.toggle('is-open');
+  });
+  document.addEventListener('click', () => frame.classList.remove('is-open'));
+</script>
+</body>
+</html>
