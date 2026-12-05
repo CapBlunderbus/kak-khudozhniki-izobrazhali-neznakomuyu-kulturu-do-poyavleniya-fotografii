@@ -4,152 +4,159 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Как художники изображали незнакомую культуру до появления фотографии</title>
-<style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: #f7f4ee;
-    color: #26221c;
-    font-family: Georgia, "Times New Roman", serif;
-    line-height: 1.6;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
-
-  h1 {
-    font-size: clamp(24px, 4.5vw, 36px);
-    line-height: 1.25;
-    font-weight: 600;
-    text-align: center;
-    margin: 0 0 40px;
-  }
-  h2 {
-    font-size: clamp(19px, 3vw, 24px);
-    font-weight: 600;
-    margin: 48px 0 12px;
-  }
-  p { font-size: 16px; margin: 0 0 16px; }
-
-  figure { margin: 32px 0 0; text-align: center; }
-  .frame {
-    position: relative;
-    display: inline-block;
-    max-width: 100%;
-  }
-  .frame img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    box-shadow: 0 10px 30px rgba(0,0,0,.18);
-  }
-  figcaption {
-    margin-top: 12px;
-    font-size: 14px;
-    color: #6d675c;
-    font-style: italic;
-  }
-
-  /* Зона наведения на туфли (x: 41.3%, y: 89.4%) */
-  .hotspot {
-    position: absolute;
-    left: 41.3%; top: 89.4%;
-    width: 18%; height: 6.5%;
-    transform: translate(-50%, -50%);
-    background: none; border: 0; padding: 0;
-    cursor: pointer;
-    z-index: 3;
-  }
-  .hotspot:focus-visible { outline: 2px solid #b08d3e; outline-offset: 4px; border-radius: 6px; }
-
-  .marker {
-    position: absolute;
-    left: 41.3%; top: 89.4%;
-    width: 13px; height: 13px;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    background: #b08d3e;
-    animation: pulse 2s infinite;
-    pointer-events: none;
-    z-index: 2;
-  }
-  @keyframes pulse {
-    0%   { box-shadow: 0 0 0 0 rgba(176,141,62,.55); }
-    70%  { box-shadow: 0 0 0 16px rgba(176,141,62,0); }
-    100% { box-shadow: 0 0 0 0 rgba(176,141,62,0); }
-  }
-
-  .tooltip {
-    position: absolute;
-    left: 41.3%; bottom: 12%;
-    transform: translate(-50%, 10px);
-    width: min(300px, 80%);
-    background: #fffdf8;
-    border: 1px solid #cfae62;
-    border-radius: 10px;
-    padding: 14px 16px;
-    text-align: left;
-    opacity: 0; visibility: hidden;
-    transition: opacity .25s ease, transform .25s ease, visibility .25s;
-    pointer-events: none;
-    z-index: 4;
-    box-shadow: 0 12px 28px rgba(0,0,0,.22);
-  }
-  .tooltip::after {
-    content: "";
-    position: absolute;
-    left: 50%; bottom: -7px;
-    transform: translateX(-50%) rotate(45deg);
-    width: 12px; height: 12px;
-    background: #fffdf8;
-    border-right: 1px solid #cfae62;
-    border-bottom: 1px solid #cfae62;
-  }
-  .tooltip h3 {
-    margin: 0 0 6px;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: .05em;
-    text-transform: uppercase;
-    color: #8a6a24;
-  }
-  .tooltip p { font-size: 13px; line-height: 1.5; color: #4a453c; margin: 0; }
-
-  .hotspot:hover + .tooltip,
-  .hotspot:focus-visible + .tooltip,
-  .frame.is-open .tooltip { opacity: 1; visibility: visible; transform: translate(-50%, 0); pointer-events: auto; }
-  .hotspot:hover ~ .marker,
-  .hotspot:focus-visible ~ .marker,
-  .frame.is-open .marker { display: none; }
-</style>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <div class="wrap">
-    <h1>Как художники изображали незнакомую культуру до появления фотографии</h1>
 
-    <h2>Япония: период Эдо (Бакумацу)</h2>
-    <p>Бакумацу (1853–1868) — заключительный период Эдо, когда Япония после двух веков изоляции открыла порты для иностранных кораблей. В портах появились «поселения иностранцев», и японцы впервые увидели западных людей вживую.</p>
-    <p>Художники укиэ-э изображали незнакомцев с натуры, по слухам и по описаниям — часто смешивая наблюдения с вымыслом. Иностранец на их листах был таким же «экзотическим», как сама Япония для европейцев.</p>
+<div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 
-    <figure>
-      <div class="frame" id="frame1">
-        <img src="edo-american-1861.png" alt="«Пирующий американец», Утагава Ёситори, 1861">
-        <button class="hotspot" aria-label="Туфли — подробнее"></button>
-        <div class="tooltip" role="tooltip">
-          <h3>Туфли</h3>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
-        </div>
-        <span class="marker"></span>
+<header class="hero">
+  <h1>Как художники изображали незнакомую культуру до появления фотографии</h1>
+  <p class="hero-hint">Нажимайте на золотые точки на картинах — они расскажут детали</p>
+</header>
+
+<nav class="topnav" aria-label="Части проекта">
+  <a href="#part1"><span>01</span>Великие открытия</a>
+  <a href="#part2"><span>02</span>Просвещение</a>
+  <a href="#part3"><span>03</span>Ориентализм</a>
+  <a href="#part4"><span>04</span>Нанбан</a>
+</nav>
+
+<main>
+
+  <section id="part1" class="part">
+    <div class="wrap">
+      <div class="part-head">
+        <div class="part-num">01</div>
+        <h2>Эпоха Великих географических открытий <span class="years">(XV–XVII века)</span></h2>
       </div>
-      <figcaption>«Пирующий американец» (1861), Утагава Ёситори. Предоставлено Музеем искусств Метрополитен, Нью-Йорк</figcaption>
-    </figure>
-  </div>
+      <p class="lead">В XVI–XVII веках европейские мореплаватели открывали новые земли, а художники и гравёры знакомили Европу с увиденным. Гравюры Иоанна Нейхофа, акварели Джона Уайта и листы Теодора де Бри показывали Китай и Америку — часто через призму европейских представлений. Экзотические костюмы, архитектура и обычаи нередко дополнялись фантазией.</p>
 
-<script>
-  const frame = document.getElementById('frame1');
-  frame.querySelector('.hotspot').addEventListener('click', e => {
-    e.stopPropagation();
-    frame.classList.toggle('is-open');
-  });
-  document.addEventListener('click', () => frame.classList.remove('is-open'));
-</script>
+      <div class="grid">
+        <figure class="artwork" data-artwork="neuhof">
+          <div class="frame"><img src="img/part1-neuhof.jpg" alt="Вид Пекина, гравюра Иоанна Нейхофа, 1665"></div>
+          <figcaption>«Вид Пекина» (1665), Иоанн Нейхоф</figcaption>
+        </figure>
+        <figure class="artwork" data-artwork="white">
+          <div class="frame"><img src="img/part1-white.jpg" alt="Воин — сосед пиктов, акварель Джона Уайта"></div>
+          <figcaption>«Воин — сосед пиктов» (1585–1593), Джон Уайт</figcaption>
+        </figure>
+        <figure class="artwork wide" data-artwork="debry">
+          <div class="frame"><img src="img/part1-debry.jpg" alt="Вероан, или великий правитель Вирджинии, гравюра Теодора де Бри"></div>
+          <figcaption>«Вероан, или великий правитель Вирджинии» (1590), Теодор де Бри</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="part2" class="part alt">
+    <div class="wrap">
+      <div class="part-head">
+        <div class="part-num">02</div>
+        <h2>Вторая половина XVIII века <span class="years">(Экспедиции Просвещения)</span></h2>
+      </div>
+      <p class="lead">Во второй половине XVIII века путешествия стали научными: в экспедициях участвовали астрономы, ботаники и художники. Джеймс Кук совершил три плавания по Тихому океану — к Таити, Новой Зеландии и Австралии. Наблюдения и зарисовки участников экспедиций расширяли представления европейцев о мире.</p>
+
+      <div class="grid">
+        <figure class="artwork" data-artwork="p2-1">
+          <div class="frame"><img src="img/part2-1.jpg" alt="Иллюстрация XVIII века"></div>
+          <figcaption>Подпись уточняется</figcaption>
+        </figure>
+        <figure class="artwork" data-artwork="p2-2">
+          <div class="frame"><img src="img/part2-2.jpg" alt="Иллюстрация XVIII века"></div>
+          <figcaption>Подпись уточняется</figcaption>
+        </figure>
+        <figure class="artwork" data-artwork="p2-3">
+          <div class="frame"><img src="img/part2-3.jpg" alt="Карта, 1773"></div>
+          <figcaption>Подпись уточняется</figcaption>
+        </figure>
+        <figure class="artwork" data-artwork="p2-4">
+          <div class="frame"><img src="img/part2-4.jpg" alt="Иллюстрация XVIII века"></div>
+          <figcaption>Подпись уточняется</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="part3" class="part">
+    <div class="wrap">
+      <div class="part-head">
+        <div class="part-num">03</div>
+        <h2>Эпоха Ориентализма <span class="years">(XIX век)</span></h2>
+      </div>
+      <p class="lead">В XIX веке европейских художников привлекал Восток — Северная Африка, Ближний Восток и земли Османской империи. Одни, как Делакруа, опирались на впечатления от путешествий, другие, как Энгр, создавали воображаемые сцены. Насыщенные цвета, ковры и орнаменты формировали образ Востока, который часто был далёк от реальности.</p>
+
+      <div class="grid">
+        <figure class="artwork" data-artwork="napoleon">
+          <div class="frame"><img src="img/part3-napoleon.jpg" alt="Наполеон в Египте, Жан-Леон Жером"></div>
+          <figcaption>«Наполеон в Египте» (1867–1868), Жан-Леон Жером</figcaption>
+        </figure>
+        <figure class="artwork" data-artwork="delacroix">
+          <div class="frame"><img src="img/part3-delacroix.jpg" alt="Алжирские женщины в своих покоях, Эжен Делакруа"></div>
+          <figcaption>«Алжирские женщины в своих покоях» (1834), Эжен Делакруа</figcaption>
+        </figure>
+        <figure class="artwork" data-artwork="ingres">
+          <div class="frame"><img src="img/part3-ingres.jpg" alt="Большая одалиска, Жан Огюст Доминик Энгр"></div>
+          <figcaption>«Большая одалиска» (1814), Жан Огюст Доминик Энгр</figcaption>
+        </figure>
+        <figure class="artwork" data-artwork="lewis">
+          <div class="frame"><img src="img/part3-lewis.jpg" alt="Дама принимает посетителей, Джон Фредерик Льюис"></div>
+          <figcaption>«Дама принимает посетителей» (1873), Джон Фредерик Льюис</figcaption>
+        </figure>
+        <figure class="artwork" data-artwork="snake">
+          <div class="frame"><img src="img/part3-snake.jpg" alt="Заклинатель змей, Жан-Леон Жером"></div>
+          <figcaption>«Заклинатель змей» (около 1879), Жан-Леон Жером</figcaption>
+        </figure>
+        <figure class="artwork" data-artwork="arabhall">
+          <div class="frame"><img src="img/part3-arabhall.jpg" alt="Арабский зал Фредерика Лейтона"></div>
+          <figcaption>«Арабский зал» (1877–1881), Фредерик Лейтон</figcaption>
+        </figure>
+        <figure class="artwork" data-artwork="ornament">
+          <div class="frame"><img src="img/part3-ornament.jpg" alt="Грамматика орнамента, Оуэн Джонс"></div>
+          <figcaption>«Грамматика орнамента» (1856), Оуэн Джонс</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="part4" class="part alt">
+    <div class="wrap">
+      <div class="part-head">
+        <div class="part-num">04</div>
+        <h2>Период изоляции Азии / Искусство Нанбан <span class="years">(XVII–XIX века)</span></h2>
+      </div>
+      <p class="lead">В 1543 году к берегам Японии прибыли португальцы, которых называли «нанбан» — «южные варвары». Художники школы Кано создавали ширмы с прибытием европейских кораблей, а в период изоляции появились гравюры нагасаки-э с голландскими торговцами. Интерес к иностранцам не исчезал: их одежда, корабли и обычаи изображались подробно, но нередко с вымышленными деталями.</p>
+
+      <div class="grid">
+        <figure class="artwork wide" data-artwork="screen">
+          <div class="frame"><img src="img/part4-screen.jpg" alt="Ширма Нанбан, Кано Найдзэн"></div>
+          <figcaption>«Ширма Нанбан» (1593–1603), Кано Найдзэн</figcaption>
+        </figure>
+        <figure class="artwork" data-artwork="dutchman">
+          <div class="frame"><img src="img/part4-dutchman.jpg" alt="Голландец с сопровождающим и собакой, неизвестный художник"></div>
+          <figcaption>«Голландец с сопровождающим и собакой» (конец XVIII века), неизвестный художник</figcaption>
+        </figure>
+        <figure class="artwork wide" data-artwork="fivepeoples">
+          <div class="frame"><img src="img/part4-fivepeoples.jpg" alt="Представители пяти народов, неизвестный художник"></div>
+          <figcaption>«Представители пяти народов» (конец XVIII — начало XIX века), неизвестный художник</figcaption>
+        </figure>
+        <figure class="artwork wide" data-artwork="kinkai">
+          <div class="frame"><img src="img/part4-kinkai.jpg" alt="Кинкай кикан, Оцуки Банкей"></div>
+          <figcaption>«Кинкай кикан» (около 1854), Оцуки Банкей и другие художники</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="spot-card" id="spot-card" role="dialog" aria-modal="false" aria-label="Дополнительная информация">
+  <button class="spot-close" aria-label="Закрыть">×</button>
+  <h3></h3>
+  <p></p>
+</div>
+
+<script src="assets/spots.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>

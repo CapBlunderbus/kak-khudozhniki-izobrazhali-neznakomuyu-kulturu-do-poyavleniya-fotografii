@@ -1,2 +1,6 @@
 server.py
 .DS_Store
+editor.html
+assets/editor.css
+assets/editor.js
+hotspots.json
