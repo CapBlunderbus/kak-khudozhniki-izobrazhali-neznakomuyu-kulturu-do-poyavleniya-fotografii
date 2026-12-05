@@ -152,6 +152,7 @@ main { display: block; }
   align-items: start;
 }
 .grid .wide { grid-column: span 2; }
+.grid .single { grid-column: span 2; max-width: 720px; width: 100%; margin: 0 auto; }
 
 .artwork { margin: 0; min-width: 0; }
 .frame {
@@ -265,6 +266,7 @@ figcaption {
   .hero { padding-top: 76px; }
   .grid { grid-template-columns: 1fr; gap: 30px; }
   .grid .wide { grid-column: span 1; }
+  .grid .single { grid-column: span 1; }
   .part { padding: 56px 0 64px; }
   .part-num { font-size: 40px; }
 
